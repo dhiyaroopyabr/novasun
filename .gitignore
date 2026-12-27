@@ -1,0 +1,6 @@
+# Local Supabase project values
+supabase-config.js
+
+# Local/editor/OS files
+.DS_Store
+Thumbs.db
