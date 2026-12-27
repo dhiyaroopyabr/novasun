@@ -72,3 +72,9 @@ The user must sign in with their Auth email/password. Do not use the old local U
 ## Keys and safety
 
 The Project URL and publishable/anon key are intended for the browser when row-level security is enabled. Never publish the database password or service-role/secret key. Keep public sign-ups disabled after creating the intended users.
+
+## Email rate limit and password recovery
+
+Supabase's built-in email sender is limited to 2 Auth emails per hour for the entire project. If Auth says `email rate limit exceeded`, stop requesting reset emails and wait for the limit to clear. Repeated attempts will not help. For ongoing use, configure a custom SMTP provider under **Authentication → Emails → SMTP Settings**; then review the Auth email limits in **Authentication → Rate Limits**.
+
+For password reset links, set **Authentication → URL Configuration → Site URL** to the hosted app URL and add that same URL (including the path used by the app) to **Redirect URLs**. The current app redirects to its current page and prompts for a new password after the recovery link opens. Use the exact Vercel URL, for example `https://your-project.vercel.app/`.
