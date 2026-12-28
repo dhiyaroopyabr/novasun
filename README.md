@@ -78,3 +78,16 @@ The Project URL and publishable/anon key are intended for the browser when row-l
 Supabase's built-in email sender is limited to 2 Auth emails per hour for the entire project. If Auth says `email rate limit exceeded`, stop requesting reset emails and wait for the limit to clear. Repeated attempts will not help. For ongoing use, configure a custom SMTP provider under **Authentication → Emails → SMTP Settings**; then review the Auth email limits in **Authentication → Rate Limits**.
 
 For password reset links, set **Authentication → URL Configuration → Site URL** to the hosted app URL and add that same URL (including the path used by the app) to **Redirect URLs**. The current app redirects to its current page and prompts for a new password after the recovery link opens. Use the exact Vercel URL, for example `https://your-project.vercel.app/`.
+
+### Fixing `permission denied for table crm_members`
+
+If you ran the migration before the table grants were added, rerunning the full migration is unnecessary. Run these grants once in **SQL Editor**:
+
+```sql
+grant usage on schema public to authenticated;
+grant select, update on public.crm_workspaces to authenticated;
+grant select, insert, update, delete on public.crm_members to authenticated;
+grant select, insert, update on public.crm_data to authenticated;
+```
+
+Row-level security remains enabled; these grants only let authenticated requests reach the existing RLS policies.

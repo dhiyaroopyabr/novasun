@@ -28,6 +28,13 @@ alter table public.crm_workspaces enable row level security;
 alter table public.crm_members enable row level security;
 alter table public.crm_data enable row level security;
 
+-- RLS policies filter rows, but authenticated clients also need SQL privileges
+-- on the tables before those policies can be evaluated.
+grant usage on schema public to authenticated;
+grant select, update on public.crm_workspaces to authenticated;
+grant select, insert, update, delete on public.crm_members to authenticated;
+grant select, insert, update on public.crm_data to authenticated;
+
 create or replace function public.crm_is_member(target_workspace uuid)
 returns boolean language sql stable security definer set search_path = '' as $$
   select exists (
